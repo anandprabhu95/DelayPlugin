@@ -23,31 +23,31 @@ private:
     // access the processor object that created it.
     DelayAudioProcessor& audioProcessor;
 
-    enum TrackStatus { DEFAULT, CHANGED, UNCHANGED };
+    enum class TrackStatus { DEFAULT, CHANGED, UNCHANGED };
 
     class DelayAudioProcessorEditor::ButtonStatusUpdate
     {
     public:
         bool value;
-        enum TrackStatus status;
+        TrackStatus status;
         ButtonStatusUpdate()
         {
             value = false;
-            status = DEFAULT;
+            status = TrackStatus::DEFAULT;
         }
 
         TrackStatus check(std::unique_ptr<juce::ToggleButton>& button)
         {
             // WARNING: Do not call this function on the same object more than once in an execution cycle.
             bool newValue = button->getToggleState();
-            if (newValue != value || status == DEFAULT)
+            if (newValue != value || status == TrackStatus::DEFAULT)
             {
-                status = CHANGED;
+                status = TrackStatus::CHANGED;
                 value = newValue;
             }
             else
             {
-                status = UNCHANGED;
+                status = TrackStatus::UNCHANGED;
             }
             return status;
         }

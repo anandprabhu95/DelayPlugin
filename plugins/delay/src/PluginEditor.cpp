@@ -394,7 +394,7 @@ void DelayAudioProcessorEditor::setValueLabel(std::unique_ptr<juce::Label>& labe
 void DelayAudioProcessorEditor::componentDisable()
 {
     TrackStatus stereoButtonStatus = m_StereoButtonUpdate.check(m_stereoDelayButton);
-    if (stereoButtonStatus == CHANGED)
+    if (stereoButtonStatus == TrackStatus::CHANGED)
     {
         // Disable Slider2 when in mono modo.
         if (!m_stereoDelayButton->getToggleState())
@@ -455,7 +455,7 @@ void DelayAudioProcessorEditor::componentDisable()
     
 
     TrackStatus lfoButtonStatus = m_LfoButtonUpdate.check(m_lfoButton);
-    if (lfoButtonStatus == CHANGED)
+    if (lfoButtonStatus == TrackStatus::CHANGED)
     {
         if (!m_lfoButton->getToggleState())
         {
@@ -479,7 +479,7 @@ void DelayAudioProcessorEditor::componentDisable()
 void DelayAudioProcessorEditor::hideDelayMsSliderIfBpmSync()
 {
     TrackStatus bpmSyncLeftStatus = m_BpmSyncLeftButtonUpdate.check(m_bpmSyncButtonLeft);
-    if (bpmSyncLeftStatus == CHANGED)
+    if (bpmSyncLeftStatus == TrackStatus::CHANGED)
     {
         if (m_bpmSyncButtonLeft->getToggleState())
         {
@@ -499,7 +499,7 @@ void DelayAudioProcessorEditor::hideDelayMsSliderIfBpmSync()
 
 
     TrackStatus bpmSyncRightStatus = m_BpmSyncRightButtonUpdate.check(m_bpmSyncButtonRight);
-    if (bpmSyncRightStatus == CHANGED)
+    if (bpmSyncRightStatus == TrackStatus::CHANGED)
     {
         if (m_bpmSyncButtonRight->getToggleState())
         {
