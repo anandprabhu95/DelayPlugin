@@ -1,4 +1,6 @@
-set(DEFAULT_BUILD "Reverb")
+set(DEFAULT_BUILD "Delay")
+# Select the plugin(DEFAULT_BUILD) for configuring VisualStudio(IntelliSense).
+
 include(cmake/CPM.cmake/cmake/CPM.cmake)
 
 # ===========================================================
